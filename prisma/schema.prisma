@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+// Creating Model
+//Model 1
+enum ROLE {
+  USER
+  ADMIN 
+}
+
+model User {
+  id    Int    @id @default(autoincrement())
+  name  String
+  email String @unique
+  role ROLE @default(USER)
+  posts Post[]
+  profiles Profile?
+}
+
+model Profile {
+  id Int @id @default(autoincrement())
+  bio String
+  dateOfBirth DateTime?
+  userId Int @unique
+  user User @relation(fields: [userId],references: [id])
+  // Example of a one to one function
+}
+
+// Model 2
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String
+  Content     String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  authorId Int 
+  author User @relation(fields: [authorId],references: [id])
+  // Example of a one to many function
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
